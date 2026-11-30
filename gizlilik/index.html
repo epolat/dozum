@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dozum Gizlilik Politikası</title>
+<meta name="description" content="Dozum: İlaç Hatırlatıcı gizlilik politikası. Tüm veriler yalnızca telefonda kalır.">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 108 108' xmlns='http://www.w3.org/2000/svg'><circle cx='54' cy='54' r='54' fill='%230D9488'/><g transform='rotate(-45 54 54)'><path fill='%23fff' d='M40 42h13v24H40a12 12 0 0 1 0-24z'/><path fill='%2399F6E4' d='M55 42h13a12 12 0 0 1 0 24H55z'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a legal document people should actually be able to read
+   IDEA the app's own promise: the data lives in the phone, nowhere else
+   PICTURE a phone holding every kind of data the app keeps, with the two routes out drawn honestly: none to us, optional to the user's own Google backup
+   COLOUR white ground, near-black ink, Dozum teal #0b6e66 leading, coral only for "no"
+   TYPE Inter throughout, weight contrast for hierarchy
+   LAYOUT title + one-line summary, then the picture full width; below, a single 68ch reading column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1514);--ink:light-dark(#121816,#e7efed);--soft:light-dark(#4d5a57,#a9b8b5);--rule:light-dark(#dde4e2,#26332f);--teal:light-dark(#0b6e66,#4fd1c0);--tealbg:light-dark(#e6f3f1,#13302c);--no:light-dark(#c2410c,#fb8a5c);--panel:light-dark(#f6f8f7,#141e1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+.read{max-width:68ch}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--teal)}
+.brand svg{width:30px;height:30px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 12px}
+.lead{font-size:19px;color:var(--soft);margin:0;max-width:60ch}
+.lead b{color:var(--ink)}
+.date{font-size:14px;color:var(--soft);margin-top:14px}
+.map{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:36px;padding:28px;background:var(--panel);border:1px solid var(--rule);border-radius:20px}
+.phone{border:3px solid var(--ink);border-radius:30px;padding:22px 18px 18px;background:var(--bg);position:relative}
+.phone::before{content:"";position:absolute;top:9px;left:50%;width:54px;height:5px;margin-left:-27px;border-radius:3px;background:var(--rule)}
+.phone h3{margin:6px 0 12px;font-size:15px;font-weight:600}
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.items span{background:var(--tealbg);color:var(--teal);font-size:14px;font-weight:500;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.lock{margin-top:14px;font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.lock svg{flex:none;width:16px;height:16px}
+.routes{display:grid;gap:18px}
+.route{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.route svg{width:64px;height:28px}
+.route b{display:block;font-size:16px}
+.route small{display:block;color:var(--soft);font-size:14px;line-height:1.45}
+.route.no b{color:var(--no)}
+.route.opt b{color:var(--teal)}
+h2{font-size:22px;letter-spacing:-.01em;line-height:1.25;margin:44px 0 10px}
+p{margin:0 0 14px}
+ul{padding-left:20px;margin:0 0 14px}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td:first-child{font-weight:600;white-space:nowrap}
+.note{background:var(--panel);border-left:3px solid var(--teal);padding:14px 18px;border-radius:0 10px 10px 0;margin:8px 0 16px}
+.fill{background:light-dark(#fff4d6,#3a3010);padding:1px 6px;border-radius:4px}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+@media(max-width:700px){.map{grid-template-columns:minmax(0,1fr);padding:18px}h2{margin-top:36px}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 8px 8px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0;white-space:normal}.stack td+td::before{content:attr(data-l) ": ";font-weight:600;color:var(--soft)}}
+</style>
+<style>nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-top:6px}nav a{color:var(--teal);text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top"><div class="brand">
+      <svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="54" fill="#0D9488"/><g transform="rotate(-45 54 54)"><path fill="#fff" d="M40 42h13v24H40a12 12 0 0 1 0-24z"/><path fill="#99F6E4" d="M55 42h13a12 12 0 0 1 0 24H55z"/></g></svg>
+      Dozum
+    </div><nav><a href="../">Dozum</a><a href="../gizlilik/">Gizlilik politikası</a><a href="../destek/">Destek</a></nav></div>
+    <h1>Gizlilik Politikası</h1>
+    <p class="lead"><b>Dozum'a girdiğiniz hiçbir bilgi telefonunuzdan çıkmaz.</b> Hesap yok, sunucu yok, reklam ve analiz aracı yok. Uygulamanın internete bağlanma izni bile yok.</p>
+    <p class="date">Yürürlük tarihi: 30 Kasım 2026 · Uygulama: Dozum: İlaç Hatırlatıcı (Android, paket adı com.dozum.app)</p>
+
+    <div class="map" role="img" aria-label="Veriler yalnızca telefonda tutulur. Dozum'a giden bir yol yoktur. İsteğe bağlı olarak Android, verileri kullanıcının kendi Google hesabına yedekleyebilir.">
+      <div class="phone">
+        <h3>Telefonunuzda, uygulamanın kendi alanında</h3>
+        <div class="items">
+          <span>İlaç adları</span><span>Doz ve notlar</span><span>Saat planı</span><span>İlaç fotoğrafları</span><span>Stok adedi</span><span>Alındı / atlandı kayıtları</span><span>Alarm ayarları</span>
+        </div>
+        <div class="lock"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="2" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Diğer uygulamalar bu alana erişemez.</div>
+      </div>
+      <div class="routes">
+        <div class="route no">
+          <svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 14h58" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4" style="color:var(--rule)"/><path d="M24 6l16 16M40 6L24 22" stroke="var(--no)" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <div><b>Bize gelen veri: yok</b><small>Dozum'un sunucusu yok. Uygulama verilerinizi bize ya da başka birine göndermez.</small></div>
+        </div>
+        <div class="route opt">
+          <svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 14h52" stroke="var(--teal)" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M50 7l9 7-9 7" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Google yedeğiniz: isteğe bağlı</b><small>Telefonunuzda Google yedeklemesi açıksa Android, uygulama verilerini kendi Google hesabınıza yedekleyebilir. Bu yedeği biz göremeyiz.</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap read">
+    <h2>1. Hangi bilgileri kaydediyorsunuz?</h2>
+    <p>Dozum yalnızca sizin uygulamaya girdiğiniz bilgileri saklar:</p>
+    <ul>
+      <li>İlaç adı, doz, "aç karnına / tok karnına" notu ve ilaca verdiğiniz renk,</li>
+      <li>hatırlatma saatleri ve tekrar düzeni (her gün, belirli günler, X saatte bir gibi),</li>
+      <li>eklediyseniz ilacın fotoğrafı,</li>
+      <li>stok takibi açıksa elinizdeki adet,</li>
+      <li>her doz için verdiğiniz yanıt (alındı, atlandı, ertelendi) ve zamanı,</li>
+      <li>erteleme süresi ve tekrar hatırlatma sayısı gibi alarm ayarları.</li>
+    </ul>
+    <p>Adınız, e-posta adresiniz, telefon numaranız, konumunuz, rehberiniz veya cihaz kimliğiniz istenmez ve toplanmaz.</p>
+
+    <h2>2. Bu bilgiler nerede durur, kimle paylaşılır?</h2>
+    <p>Tüm bilgiler yalnızca telefonunuzda, Android'in her uygulamaya ayırdığı ve diğer uygulamaların erişemediği özel depolama alanında tutulur.</p>
+    <ul>
+      <li>Dozum'un internet erişim izni yoktur, bu yüzden verilerinizi hiçbir yere gönderemez.</li>
+      <li>Hesap açmanız gerekmez. Verilerinizi biz dahil kimse görmez.</li>
+      <li>Uygulamada reklam, analiz (istatistik) veya hata raporlama aracı yoktur.</li>
+      <li>Verileriniz satılmaz, kiralanmaz ve üçüncü kişilerle paylaşılmaz.</li>
+    </ul>
+
+    <h2>3. Google yedeklemesi</h2>
+    <p>Android'in standart otomatik yedekleme özelliği Dozum için açıktır. Telefonunuzda Google yedeklemesi açıksa Android, uygulama verilerini (fotoğraflar dahil) <b>sizin Google hesabınıza</b> yedekleyebilir. Böylece yeni bir telefona geçtiğinizde ilaçlarınız geri yüklenir.</p>
+    <p>Bu yedekleme Google tarafından, Google'ın gizlilik koşullarına göre yapılır. Biz bu yedeğe erişemeyiz. İstemiyorsanız telefonunuzun <i>Ayarlar → Google → Yedekleme</i> bölümünden kapatabilirsiniz.</p>
+
+    <h2>4. İstenen izinler ve nedenleri</h2>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>İzin</th><th>Ne için</th></tr></thead>
+        <tbody>
+          <tr><td>Bildirimler</td><td data-l="Ne için">İlaç saati geldiğinde sizi uyarmak ve stok azaldığında haber vermek.</td></tr>
+          <tr><td>Alarm ve hatırlatıcılar</td><td data-l="Ne için">Hatırlatmanın dakikası dakikasına, telefon uyku modundayken bile çalması.</td></tr>
+          <tr><td>Tam ekran bildirim</td><td data-l="Ne için">Ekran kilitliyken alarm ekranını açmak; alarm saatleri gibi.</td></tr>
+          <tr><td>Açılışta çalışma</td><td data-l="Ne için">Telefon yeniden başlatıldığında veya saat değiştiğinde alarmları yeniden kurmak.</td></tr>
+          <tr><td>Titreşim</td><td data-l="Ne için">Alarm çalarken titreşmek.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Fotoğraf eklemek için Dozum kamera veya galeri izni istemez. Android'in kendi kamera uygulaması ve fotoğraf seçicisi kullanılır; uygulamaya yalnızca seçtiğiniz tek fotoğraf kopyalanır.</p>
+
+    <h2>5. Sağlık verileri ve KVKK</h2>
+    <p>Kullandığınız ilaçlar, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında özel nitelikli kişisel veri sayılan sağlık bilgisidir. Dozum bu bilgileri yalnızca sizin telefonunuzda, sizin kontrolünüzde tutar. Biz bu verileri almadığımız, görmediğimiz ve saklamadığımız için sizin adınıza işlemeyiz.</p>
+    <p>KVKK'nın 11. maddesinden doğan haklarınızla ilgili sorularınızı aşağıdaki iletişim adresine iletebilirsiniz. Elimizde size ait bir veri bulunmadığını yazılı olarak teyit ederiz.</p>
+
+    <h2>6. Verilerinizi silmek</h2>
+    <ul>
+      <li><b>Bir ilacı silmek:</b> İlacı düzenleme ekranındaki çöp kutusu düğmesiyle silebilirsiniz. İlacın fotoğrafı da hemen silinir. O ilaca ait geçmiş doz kayıtları en geç 90 gün içinde kendiliğinden silinir.</li>
+      <li><b>Geçmiş kayıtlar:</b> 90 günden eski doz kayıtları otomatik olarak silinir.</li>
+      <li><b>Her şeyi silmek:</b> Uygulamayı kaldırdığınızda veya <i>Ayarlar → Uygulamalar → Dozum → Depolama → Verileri temizle</i> yolunu izlediğinizde telefondaki tüm Dozum verileri silinir. Google yedeğinizdeki kopya, Google hesabınızın yedekleme ayarlarından silinebilir.</li>
+    </ul>
+
+    <h2>7. Çocuklar</h2>
+    <p>Dozum 13 yaşın altındaki çocuklara yönelik değildir. Ebeveynler çocuklarının ilaçlarını takip etmek için kullanabilir; bu durumda da veriler yalnızca telefonda kalır.</p>
+
+    <h2>8. Önemli sağlık uyarısı</h2>
+    <div class="note">Dozum bir hatırlatma aracıdır; tıbbi cihaz değildir ve doktor ya da eczacı tavsiyesinin yerini tutmaz. Telefonun pil tasarrufu ayarları, kapalı bildirimler veya sessize alınmış alarm kanalı hatırlatmaları geciktirebilir ya da engelleyebilir. Hayati önemdeki ilaçlarda yalnızca uygulamaya güvenmeyin.</div>
+
+    <h2>9. Bu politikadaki değişiklikler</h2>
+    <p>Gelecekte internet bağlantısı gerektiren bir özellik eklenirse, örneğin bakıcı ile paylaşım veya Google Play üzerinden satın alma, bu politika <b>özellik yayınlanmadan önce</b> güncellenir ve yeni yürürlük tarihi bu sayfanın başında belirtilir. Google Play üzerinden yapılan satın almalar Google tarafından işlenir; ödeme bilgileriniz bize ulaşmaz.</p>
+
+    <h2>10. İletişim</h2>
+    <p>Bu politika veya verileriniz hakkında sorularınız için:</p>
+    <p>Geliştirici: İbrahim Emre Polat<br>E-posta: <a href="mailto:ibrahimemrepolat@gmail.com">ibrahimemrepolat@gmail.com</a></p>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">Dozum: İlaç Hatırlatıcı · Gizlilik Politikası · Son güncelleme 30 Kasım 2026</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dozum: İlaç Hatırlatıcı</title>
+<meta name="description" content="Güvenilir, ücretsiz ilaç hatırlatıcı. Hesap yok, veriler telefonda.">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 108 108' xmlns='http://www.w3.org/2000/svg'><circle cx='54' cy='54' r='54' fill='%230D9488'/><g transform='rotate(-45 54 54)'><path fill='%23fff' d='M40 42h13v24H40a12 12 0 0 1 0-24z'/><path fill='%2399F6E4' d='M55 42h13a12 12 0 0 1 0 24H55z'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a legal document people should actually be able to read
+   IDEA the app's own promise: the data lives in the phone, nowhere else
+   PICTURE a phone holding every kind of data the app keeps, with the two routes out drawn honestly: none to us, optional to the user's own Google backup
+   COLOUR white ground, near-black ink, Dozum teal #0b6e66 leading, coral only for "no"
+   TYPE Inter throughout, weight contrast for hierarchy
+   LAYOUT title + one-line summary, then the picture full width; below, a single 68ch reading column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1514);--ink:light-dark(#121816,#e7efed);--soft:light-dark(#4d5a57,#a9b8b5);--rule:light-dark(#dde4e2,#26332f);--teal:light-dark(#0b6e66,#4fd1c0);--tealbg:light-dark(#e6f3f1,#13302c);--no:light-dark(#c2410c,#fb8a5c);--panel:light-dark(#f6f8f7,#141e1c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+.read{max-width:68ch}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--teal)}
+.brand svg{width:30px;height:30px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 12px}
+.lead{font-size:19px;color:var(--soft);margin:0;max-width:60ch}
+.lead b{color:var(--ink)}
+.date{font-size:14px;color:var(--soft);margin-top:14px}
+.map{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:36px;padding:28px;background:var(--panel);border:1px solid var(--rule);border-radius:20px}
+.phone{border:3px solid var(--ink);border-radius:30px;padding:22px 18px 18px;background:var(--bg);position:relative}
+.phone::before{content:"";position:absolute;top:9px;left:50%;width:54px;height:5px;margin-left:-27px;border-radius:3px;background:var(--rule)}
+.phone h3{margin:6px 0 12px;font-size:15px;font-weight:600}
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.items span{background:var(--tealbg);color:var(--teal);font-size:14px;font-weight:500;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.lock{margin-top:14px;font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.lock svg{flex:none;width:16px;height:16px}
+.routes{display:grid;gap:18px}
+.route{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.route svg{width:64px;height:28px}
+.route b{display:block;font-size:16px}
+.route small{display:block;color:var(--soft);font-size:14px;line-height:1.45}
+.route.no b{color:var(--no)}
+.route.opt b{color:var(--teal)}
+h2{font-size:22px;letter-spacing:-.01em;line-height:1.25;margin:44px 0 10px}
+p{margin:0 0 14px}
+ul{padding-left:20px;margin:0 0 14px}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td:first-child{font-weight:600;white-space:nowrap}
+.note{background:var(--panel);border-left:3px solid var(--teal);padding:14px 18px;border-radius:0 10px 10px 0;margin:8px 0 16px}
+.fill{background:light-dark(#fff4d6,#3a3010);padding:1px 6px;border-radius:4px}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+@media(max-width:700px){.map{grid-template-columns:minmax(0,1fr);padding:18px}h2{margin-top:36px}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 8px 8px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0;white-space:normal}.stack td+td::before{content:attr(data-l) ": ";font-weight:600;color:var(--soft)}}
+</style>
+<style>nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-top:6px}nav a{color:var(--teal);text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><div class="top"><div class="brand"><svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="54" fill="#0D9488"/><g transform="rotate(-45 54 54)"><path fill="#fff" d="M40 42h13v24H40a12 12 0 0 1 0-24z"/><path fill="#99F6E4" d="M55 42h13a12 12 0 0 1 0 24H55z"/></g></svg>
+      Dozum
+    </div><nav><a href="./">Dozum</a><a href="./gizlilik/">Gizlilik politikası</a><a href="./destek/">Destek</a></nav></div>
+<h1>İlacınızı unutmayın, alarmınız kaçmasın.</h1><p class="lead"><b>Dozum: İlaç Hatırlatıcı</b> uygulama kapalıyken, telefon kilitliyken bile çalan güvenilir bir ilaç alarmıdır. Sınırsız ilaç ücretsiz. Hesap yok, verileriniz telefonunuzda kalır.</p></div></header>
+<main class="band" style="padding-top:0"><div class="wrap read">
+<h2>Neler yapar?</h2>
+<ul>
+<li>Her gün, belirli günler, günaşırı veya X saatte bir hatırlatma</li>
+<li>Kilit ekranında açılan büyük alarm ekranı: Aldım, Ertele, Atla</li>
+<li>Yanıt verilmezse tekrar hatırlatma</li>
+<li>İlacın fotoğrafı ve rengiyle kolay tanıma</li>
+<li>Stok takibi ve "bitmek üzere" uyarısı</li>
+<li>Son 7 ve 30 günün uyum geçmişi</li>
+</ul>
+<p><a href="gizlilik/">Gizlilik politikası</a> · <a href="destek/">Destek</a></p>
+</div></main>
+<footer class="band"><div class="wrap">Dozum: İlaç Hatırlatıcı · İbrahim Emre Polat · <a href="mailto:ibrahimemrepolat@gmail.com">ibrahimemrepolat@gmail.com</a></div></footer>
+</body>
+</html>
